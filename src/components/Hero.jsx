@@ -86,30 +86,42 @@ export function Hero() {
         >
           <source src={VIDEO_SRC} type="video/mp4" />
         </video>
-        <div className="absolute inset-0 bg-gradient-to-b from-corner-black/55 via-corner-black/25 to-corner-black" />
+        <div className="absolute inset-0 bg-gradient-to-b from-corner-black/60 via-corner-black/40 to-corner-black" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(213,43,32,0.15),transparent_65%)]" />
       </div>
 
-      <div className="container-x flex min-h-[78vh] flex-col justify-center py-20 sm:min-h-[86vh]">
-        <p className="mb-3 inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80 backdrop-blur">
-          <span className="h-1.5 w-1.5 rounded-full bg-corner-red" />
+      <div className="container-x flex min-h-[85vh] flex-col items-center justify-center py-20 text-center sm:min-h-[90vh]">
+        
+        {/* Logo em Destaque */}
+        <div className="mb-6 h-32 w-32 overflow-hidden rounded-full border-4 border-corner-black shadow-2xl shadow-corner-orange/20 sm:h-40 sm:w-40 animate-floaty">
+          <img 
+            src="/assets/images/logo.png" 
+            alt="The Corner Take Away Logo" 
+            className="h-full w-full object-cover"
+            onError={(e) => { e.currentTarget.style.display = 'none'; e.currentTarget.nextSibling.style.display = 'grid'; }}
+          />
+          <div className="hidden h-full w-full place-items-center bg-corner-orange font-display text-4xl text-black" style={{ display: 'none' }}>TC</div>
+        </div>
+
+        <p className="mb-3 inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-black/40 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/90 backdrop-blur-md">
+          <span className="h-1.5 w-1.5 rounded-full bg-corner-orange animate-pulse" />
           THE CORNER TAKE AWAY
         </p>
-        <h1 className="font-display text-5xl leading-[0.95] tracking-wide drop-shadow-lg sm:text-6xl lg:text-7xl">
+        <h1 className="font-display text-5xl leading-[0.95] tracking-wide text-white drop-shadow-2xl sm:text-6xl lg:text-7xl">
           O SABOR QUE<br />NAO SE ESQUECE.
         </h1>
-        <p className="mt-5 max-w-xl text-base text-white/85 sm:text-lg">
+        <p className="mt-5 max-w-xl text-base text-white/90 sm:text-lg drop-shadow-md">
           Hamburgueres, hot dogs e muito mais. Prepara-te para descobrir o verdadeiro sabor!
         </p>
-        <div className="mt-8 flex flex-wrap items-center gap-3">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link to="/menu" className="btn-primary">
             Explorar Menu
           </Link>
-          <span className="chip backdrop-blur">Machava-Sede, Matola</span>
+          <span className="chip backdrop-blur-md bg-black/40 border-white/20 text-white">Machava-Sede, Matola</span>
         </div>
 
         {showWarning && (
-          <div className="mt-6 inline-flex max-w-md items-start gap-2 rounded-xl border border-corner-red/40 bg-corner-red/15 px-3 py-2 text-xs text-white/90 backdrop-blur">
+          <div className="mt-8 inline-flex max-w-md items-start gap-2 rounded-xl border border-corner-red/40 bg-corner-red/15 px-3 py-2 text-left text-xs text-white/90 backdrop-blur">
             <RefreshCw size={14} className="mt-0.5 shrink-0 text-corner-red" aria-hidden="true" />
             <span className="flex-1">
               Video nao carregou. Confirma que o ficheiro esta em{' '}
