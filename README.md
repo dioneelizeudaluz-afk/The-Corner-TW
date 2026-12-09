@@ -1,10 +1,11 @@
-# The Corner Take Away - Website
+# The Corner Take Away - Website (v2)
 
 Website profissional para o restaurante **The Corner Take Away** (Machava-Sede, Matola, Mocambique).
 
 ## Stack
 
 - React 18 + Vite
+- React Router DOM 6 (navegacao por paginas reais)
 - Tailwind CSS 3
 - lucide-react (icones)
 - Sem dependencias pagas, sem base de dados, sem autenticacao
@@ -25,6 +26,15 @@ npm run build
 npm run preview
 ```
 
+## Paginas
+
+| Rota | Descricao |
+|---|---|
+| `/` | Inicio (Hero com video + destaques + promo) |
+| `/menu` | Menu completo com filtros e pesquisa |
+| `/contactos` | Contactos, mapa e WhatsApp (desativado) |
+| `/carrinho` | Carrinho e checkout demonstrativo |
+
 ## Video do Hero (IMPORTANTE)
 
 O video cinematografico do hamburguer deve ser colocado em:
@@ -33,17 +43,19 @@ O video cinematografico do hamburguer deve ser colocado em:
 public/assets/videos/burger.mp4
 ```
 
-O componente `Hero.jsx` procura exatamente esse caminho. Se o ficheiro nao existir, e usado um **poster (imagem fallback)** automaticamente gracas ao atributo `poster` do elemento `<video>`.
+O componente `Hero.jsx` procura exatamente esse caminho. Se o ficheiro nao existir, aparece um aviso visivel no Hero a indicar o caminho exato (verde no topo da area escura).
 
-Para colocar o video:
+Passos:
 
-1. Cria a pasta `public/assets/videos/`.
-2. Copia o teu ficheiro MP4 do hamburguer para la, com o nome `burger.mp4`.
+1. Cria a pasta `public/assets/videos/` na raiz do projeto.
+2. Copia o teu MP4 do hamburguer para la, com o nome `burger.mp4`.
 3. Recarrega o site. O video toca automaticamente (autoplay, muted, loop, playsInline).
+
+Formatos suportados: MP4 (H.264) - compatibilidade maxima com Android e iPhone.
 
 ## Imagens dos produtos
 
-As imagens dos produtos sao carregadas do Unsplash (gratuito, sem API key). Sao **ilustrativas** - nao representam oficialmente o restaurante. Cada `ProductCard` tem fallback SVG em caso de erro.
+As imagens sao carregadas do Unsplash (gratuito, sem API key). Sao **ilustrativas** - nao representam oficialmente o restaurante. Cada `ProductCard` tem fallback SVG se a imagem falhar.
 
 Para substituir por fotografias reais:
 
@@ -52,14 +64,14 @@ Para substituir por fotografias reais:
 
 ## Funcionalidades
 
-- Cardapio real filtrado por categorias
-- Pesquisa por nome/descricao (evento `corner:search`)
+- Navegacao por paginas reais (React Router)
+- Menu com filtros por categoria e pesquisa
 - Carrinho funcional com `localStorage` (chave `the-corner-cart-v1`)
-- Aumentar/diminuir/remover itens
+- Aumentar/diminuir/remover itens na pagina do carrinho
 - Subtotal e total em MT
 - Checkout demonstrativo (nao envia encomendas reais)
-- Botao WhatsApp **desativado** propositadamente (aguarda aprovacao do proprietario)
-- Navegacao mobile fixa com destaque central
+- Botao WhatsApp **desativado** propositadamente (aguarda aprovacao)
+- Navegacao mobile fixa com 4 destinos (Inicio, Menu, Carrinho, Contactos)
 - Respeita `prefers-reduced-motion`
 
 ## Estrutura
@@ -68,9 +80,10 @@ Para substituir por fotografias reais:
 src/
   lib/         - dados puros (produtos, categorias, formatacao)
   context/     - CartContext
-  components/  - UI
-  App.jsx
-  main.jsx
+  components/  - UI reutilizavel
+  pages/       - paginas (Home, Menu, Contact, Cart)
+  App.jsx      - rotas
+  main.jsx     - bootstrap com BrowserRouter
 ```
 
 ## Notas para o proprietario
