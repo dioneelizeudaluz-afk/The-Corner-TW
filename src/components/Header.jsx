@@ -1,55 +1,54 @@
-import { ShoppingBag, Search, Menu, X } from 'lucide-react'
+import { ShoppingBag, Menu, X, Home, UtensilsCrossed, Phone } from 'lucide-react'
 import { useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
 import { useCart } from '../context/CartContext.jsx'
 
 export function Header() {
-  const { count, openCart } = useCart()
+  const { count } = useCart()
   const [menuOpen, setMenuOpen] = useState(false)
-  const [query, setQuery] = useState('')
 
-  function scrollToMenu() {
-    const el = document.getElementById('cardapio')
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    setMenuOpen(false)
-  }
-
-  function onSubmit(e) {
-    e.preventDefault()
-    if (query.trim()) {
-      const el = document.getElementById('cardapio')
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      window.dispatchEvent(new CustomEvent('corner:search', { detail: query.trim() }))
-    }
-    setMenuOpen(false)
-  }
+  const linkBase = 'rounded-full px-4 py-2 text-sm font-medium transition'
+  const linkIdle = 'text-white/70 hover:text-white'
+  const linkActive = 'bg-white/10 text-white'
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-corner-black/85 backdrop-blur-xl">
       <div className="container-x flex h-16 items-center justify-between gap-3">
-        <a href="#top" className="flex items-center gap-2">
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-corner-red text-white font-display text-lg">TC</span>
-          <span className="hidden sm:block font-display text-xl tracking-wide">THE CORNER</span>
-        </a>
+        <Link to="/" className="flex items-center gap-2" onClick={() => setMenuOpen(false)}>
+          <span className="grid h-9 w-9 place-items-center rounded-full bg-corner-red font-display text-lg text-white">TC</span>
+          <span className="hidden font-display text-xl tracking-wide sm:block">THE CORNER</span>
+        </Link>
 
-        <form onSubmit={onSubmit} className="hidden md:flex flex-1 max-w-md items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2">
-          <Search size={16} className="text-white/60" aria-hidden="true" />
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Pesquisar no cardapio..."
-            className="w-full bg-transparent text-sm text-white placeholder-white/40 outline-none"
-            aria-label="Pesquisar no cardapio"
-          />
-        </form>
+        <nav className="hidden items-center gap-1 md:flex" aria-label="Navegacao principal">
+          <NavLink
+            to="/"
+            end
+            className={({ isActive }) => linkBase + ' ' + (isActive ? linkActive : linkIdle)}
+          >
+            Inicio
+          </NavLink>
+          <NavLink
+            to="/menu"
+            className={({ isActive }) => linkBase + ' ' + (isActive ? linkActive : linkIdle)}
+          >
+            Menu
+          </NavLink>
+          <NavLink
+            to="/contactos"
+            className={({ isActive }) => linkBase + ' ' + (isActive ? linkActive : linkIdle)}
+          >
+            Contactos
+          </NavLink>
+        </nav>
 
         <div className="flex items-center gap-2">
-          <button onClick={scrollToMenu} className="hidden sm:inline-flex btn-ghost !px-4 !py-2 text-xs">
-            Ver Cardapio
-          </button>
-          <button
-            onClick={openCart}
+          <Link to="/menu" className="hidden btn-ghost !px-4 !py-2 text-xs sm:inline-flex">
+            Ver Menu
+          </Link>
+          <Link
+            to="/carrinho"
             className="relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white hover:bg-white/10"
-            aria-label={`Abrir carrinho, ${count} itens`}
+            aria-label={`Carrinho, ${count} itens`}
           >
             <ShoppingBag size={18} aria-hidden="true" />
             {count > 0 && (
@@ -57,10 +56,10 @@ export function Header() {
                 {count}
               </span>
             )}
-          </button>
+          </Link>
           <button
             onClick={() => setMenuOpen((v) => !v)}
-            className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white md:hidden"
             aria-label="Abrir menu"
             aria-expanded={menuOpen}
           >
@@ -70,20 +69,30 @@ export function Header() {
       </div>
 
       {menuOpen && (
-        <div className="md:hidden border-t border-white/10 bg-corner-black px-4 py-4">
-          <form onSubmit={onSubmit} className="mb-3 flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2">
-            <Search size={16} className="text-white/60" aria-hidden="true" />
-            <input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Pesquisar..."
-              className="w-full bg-transparent text-sm text-white placeholder-white/40 outline-none"
-              aria-label="Pesquisar"
-            />
-          </form>
-          <button onClick={scrollToMenu} className="btn-primary w-full">
-            Explorar Cardapio
-          </button>
+        <div className="border-t border-white/10 bg-corner-black px-4 py-4 md:hidden">
+          <div className="grid gap-2">
+            <Link
+              to="/"
+              onClick={() => setMenuOpen(false)}
+              className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm"
+            >
+              <Home size={16} aria-hidden="true" /> Inicio
+            </Link>
+            <Link
+              to="/menu"
+              onClick={() => setMenuOpen(false)}
+              className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm"
+            >
+              <UtensilsCrossed size={16} aria-hidden="true" /> Menu
+            </Link>
+            <Link
+              to="/contactos"
+              onClick={() => setMenuOpen(false)}
+              className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm"
+            >
+              <Phone size={16} aria-hidden="true" /> Contactos
+            </Link>
+          </div>
         </div>
       )}
     </header>
