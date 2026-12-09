@@ -5,7 +5,6 @@ export function Hero() {
   return (
     <section className="relative isolate overflow-hidden">
       <div className="absolute inset-0 -z-10 bg-corner-black">
-        {/* Imagem de fundo em vez de video */}
         <img
           src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1600&q=80"
           alt="Hamburguer artesanal The Corner"
@@ -19,14 +18,14 @@ export function Hero() {
       <div className="container-x flex min-h-[85vh] flex-col items-center justify-center py-20 text-center sm:min-h-[90vh]">
         
         {/* Logo em Destaque */}
-        <div className="mb-6 h-32 w-32 overflow-hidden rounded-full border-4 border-corner-black shadow-2xl shadow-corner-orange/20 sm:h-40 sm:w-40 animate-floaty bg-corner-orange">
+        <div className="mb-6 flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border-4 border-corner-black shadow-2xl shadow-corner-orange/30 sm:h-44 sm:w-44 animate-floaty bg-corner-black">
           <img 
             src="/assets/images/logo.png" 
             alt="The Corner Take Away Logo" 
             className="h-full w-full object-cover"
-            onError={(e) => { e.currentTarget.style.display = 'none'; e.currentTarget.nextSibling.style.display = 'grid'; }}
+            onError={(e) => { e.currentTarget.style.display = 'none'; e.currentTarget.nextSibling.style.display = 'flex'; }}
           />
-          <div className="hidden h-full w-full place-items-center font-display text-4xl text-black" style={{ display: 'none' }}>TC</div>
+          <div className="hidden h-full w-full items-center justify-center bg-corner-orange font-display text-4xl text-black" style={{ display: 'none' }}>TC</div>
         </div>
 
         <p className="mb-3 inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-black/40 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/90 backdrop-blur-md">
