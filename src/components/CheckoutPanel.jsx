@@ -1,10 +1,12 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { ArrowLeft, CheckCircle2, Truck, Store } from 'lucide-react'
 import { useCart } from '../context/CartContext.jsx'
 import { formatMT } from '../lib/format.js'
 
 export function CheckoutPanel({ onBack }) {
-  const { items, total, clear, closeCart } = useCart()
+  const { items, total, clear } = useCart()
+  const navigate = useNavigate()
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [mode, setMode] = useState('pickup')
@@ -19,32 +21,36 @@ export function CheckoutPanel({ onBack }) {
 
   function finish() {
     clear()
-    closeCart()
     setDone(false)
+    navigate('/menu')
   }
 
   if (done) {
     return (
-      <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
+      <div className="flex flex-col items-center justify-center px-6 py-14 text-center">
         <CheckCircle2 size={52} className="text-corner-red" aria-hidden="true" />
         <h3 className="mt-4 font-display text-2xl tracking-wide">DEMONSTRACAO CONCLUIDA</h3>
         <p className="mt-2 max-w-xs text-sm text-white/60">
           Este checkout e demonstrativo. Nenhuma encomenda real foi enviada.
         </p>
-        <button onClick={finish} className="mt-6 btn-primary">Voltar ao Cardapio</button>
+        <button onClick={finish} className="mt-6 btn-primary">Voltar ao Menu</button>
       </div>
     )
   }
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-1 flex-col overflow-y-auto">
+    <form onSubmit={onSubmit} className="flex flex-col">
       <div className="border-b border-white/10 px-5 py-3">
-        <button type="button" onClick={onBack} className="inline-flex items-center gap-1 text-xs text-white/60 hover:text-white">
+        <button
+          type="button"
+          onClick={onBack}
+          className="inline-flex items-center gap-1 text-xs text-white/60 hover:text-white"
+        >
           <ArrowLeft size={14} aria-hidden="true" /> Voltar ao carrinho
         </button>
       </div>
 
-      <div className="flex-1 space-y-4 px-5 py-4">
+      <div className="space-y-4 px-5 py-4">
         <div>
           <label htmlFor="cx-name" className="text-xs font-semibold uppercase tracking-wider text-white/60">Nome</label>
           <input
