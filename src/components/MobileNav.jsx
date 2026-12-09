@@ -37,8 +37,8 @@ export function MobileNav() {
         <NavLink
           to="/carrinho"
           className={({ isActive }) =>
-            'relative -mt-5 grid h-14 w-14 place-items-center rounded-full shadow-lg shadow-corner-red/40 transition-colors ' +
-            (isActive ? 'bg-corner-darkred text-white' : 'bg-corner-red text-white')
+            'relative -mt-5 grid h-14 w-14 place-items-center rounded-full shadow-lg shadow-corner-orange/40 transition-colors ' +
+            (isActive ? 'bg-corner-yellow text-black' : 'bg-corner-orange text-black')
           }
           aria-label={`Carrinho, ${count} itens`}
         >
