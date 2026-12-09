@@ -8,13 +8,13 @@
     @apply bg-corner-black text-corner-white font-body antialiased;
     -webkit-tap-highlight-color: transparent;
   }
-  :focus-visible { outline: 2px solid #D52B20; outline-offset: 2px; }
-  ::selection { background: #D52B20; color: #FFFFFF; }
+  :focus-visible { outline: 2px solid #FF7A00; outline-offset: 2px; }
+  ::selection { background: #FF7A00; color: #0B0B0B; }
 }
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-corner-red px-6 py-3 text-sm font-semibold uppercase tracking-wider text-white transition-all duration-200 hover:bg-corner-darkred active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-corner-orange px-6 py-3 text-sm font-bold uppercase tracking-wider text-corner-black transition-all duration-200 hover:bg-corner-yellow active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed;
     min-height: 44px;
   }
   .btn-ghost {
@@ -22,7 +22,7 @@
     min-height: 44px;
   }
   .chip {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-white/80;
+    @apply inline-flex items-center gap-1.5 rounded-full border border-corner-orange/30 bg-corner-orange/10 px-3 py-1 text-xs font-semibold text-corner-orange;
   }
   .card {
     @apply relative overflow-hidden rounded-2xl border border-white/5 bg-[#141414] shadow-card transition-all duration-300;
