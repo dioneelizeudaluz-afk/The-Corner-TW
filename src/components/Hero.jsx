@@ -3,47 +3,65 @@ import { ChevronDown, RefreshCw } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 const VIDEO_SRC = '/assets/videos/burger.mp4'
-
-function probeVideo(src) {
-  return new Promise((resolve) => {
-    if (typeof fetch !== 'function') {
-      resolve(true)
-      return
-    }
-    fetch(src, { method: 'HEAD' })
-      .then((res) => resolve(res.ok))
-      .catch(() => resolve(false))
-  })
-}
+const LOAD_TIMEOUT_MS = 4000
 
 export function Hero() {
   const videoRef = useRef(null)
+  const timeoutRef = useRef(null)
   const [showWarning, setShowWarning] = useState(false)
   const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
-    let cancelled = false
     setShowWarning(false)
+    if (timeoutRef.current) clearTimeout(timeoutRef.current)
 
-    probeVideo(VIDEO_SRC).then((exists) => {
-      if (cancelled) return
-      if (!exists) {
-        setShowWarning(true)
-        return
+    const el = videoRef.current
+    if (!el) return undefined
+
+    function clearWatchdog() {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current)
+        timeoutRef.current = null
       }
-      const el = videoRef.current
-      if (!el) return
-      el.load()
-      const playPromise = el.play()
-      if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.catch(() => {
-          /* autoplay bloqueado: sem acao, poster fica visivel */
+    }
+
+    function tryPlay() {
+      clearWatchdog()
+      setShowWarning(false)
+      const node = videoRef.current
+      if (!node) return
+      const p = node.play()
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          /* autoplay bloqueado: poster continua visivel, sem aviso */
         })
       }
-    })
+    }
+
+    function onError() {
+      clearWatchdog()
+      setShowWarning(true)
+    }
+
+    el.addEventListener('loadeddata', tryPlay)
+    el.addEventListener('canplay', tryPlay)
+    el.addEventListener('error', onError)
+
+    if (el.readyState >= 2) {
+      tryPlay()
+    } else {
+      el.load()
+      timeoutRef.current = setTimeout(() => {
+        const node = videoRef.current
+        if (node && node.readyState < 2) setShowWarning(true)
+      }, LOAD_TIMEOUT_MS)
+    }
 
     return () => {
-      cancelled = true
+      clearWatchdog()
+      el.removeEventListener('loadeddata', tryPlay)
+      el.removeEventListener('canplay', tryPlay)
+      el.removeEventListener('error', onError)
     }
   }, [attempt])
 
@@ -68,34 +86,35 @@ export function Hero() {
         >
           <source src={VIDEO_SRC} type="video/mp4" />
         </video>
-        <div className="absolute inset-0 bg-gradient-to-b from-corner-black/70 via-corner-black/55 to-corner-black" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(213,43,32,0.18),transparent_60%)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-corner-black/55 via-corner-black/25 to-corner-black" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(213,43,32,0.15),transparent_65%)]" />
       </div>
 
       <div className="container-x flex min-h-[78vh] flex-col justify-center py-20 sm:min-h-[86vh]">
-        <p className="mb-3 inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80">
+        <p className="mb-3 inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80 backdrop-blur">
           <span className="h-1.5 w-1.5 rounded-full bg-corner-red" />
           THE CORNER TAKE AWAY
         </p>
-        <h1 className="font-display text-5xl leading-[0.95] tracking-wide sm:text-6xl lg:text-7xl">
+        <h1 className="font-display text-5xl leading-[0.95] tracking-wide drop-shadow-lg sm:text-6xl lg:text-7xl">
           O SABOR QUE<br />NAO SE ESQUECE.
         </h1>
-        <p className="mt-5 max-w-xl text-base text-white/80 sm:text-lg">
+        <p className="mt-5 max-w-xl text-base text-white/85 sm:text-lg">
           Hamburgueres, hot dogs e muito mais. Prepara-te para descobrir o verdadeiro sabor!
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <Link to="/menu" className="btn-primary">
             Explorar Menu
           </Link>
-          <span className="chip">Machava-Sede, Matola</span>
+          <span className="chip backdrop-blur">Machava-Sede, Matola</span>
         </div>
 
         {showWarning && (
-          <div className="mt-6 inline-flex max-w-md items-start gap-2 rounded-xl border border-corner-red/40 bg-corner-red/10 px-3 py-2 text-xs text-white/80">
+          <div className="mt-6 inline-flex max-w-md items-start gap-2 rounded-xl border border-corner-red/40 bg-corner-red/15 px-3 py-2 text-xs text-white/90 backdrop-blur">
             <RefreshCw size={14} className="mt-0.5 shrink-0 text-corner-red" aria-hidden="true" />
             <span className="flex-1">
-              Video nao encontrado. Confirma que o ficheiro esta em{' '}
-              <code className="rounded bg-black/40 px-1">public/assets/videos/burger.mp4</code>.
+              Video nao carregou. Confirma que o ficheiro esta em{' '}
+              <code className="rounded bg-black/40 px-1">public/assets/videos/burger.mp4</code>{' '}
+              e reinicia o servidor.
             </span>
             <button
               onClick={retry}
