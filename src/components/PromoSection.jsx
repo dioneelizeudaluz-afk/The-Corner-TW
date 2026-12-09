@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 export function PromoSection() {
   return (
     <section className="container-x py-10">
@@ -12,6 +14,7 @@ export function PromoSection() {
             <p className="mt-3 max-w-md text-sm text-white/70">
               Hamburgueres artesanais, hot dogs generosos e acompanhamentos feitos no momento. Uma experiencia The Corner em cada mordida.
             </p>
+            <Link to="/menu" className="mt-6 btn-primary">Ver Menu Completo</Link>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10">
             <img
