@@ -7,6 +7,8 @@ export default {
           black: '#0B0B0B',
           red: '#D52B20',
           darkred: '#8E1712',
+          orange: '#FF7A00',
+          yellow: '#FFC107',
           gray: '#F3F3F3',
           white: '#FFFFFF'
         }
@@ -17,7 +19,8 @@ export default {
       },
       boxShadow: {
         card: '0 8px 28px -12px rgba(0,0,0,0.35)',
-        glow: '0 0 0 2px rgba(213,43,32,0.6)'
+        glow: '0 0 0 2px rgba(213,43,32,0.6)',
+        orangeGlow: '0 0 0 2px rgba(255,122,0,0.6)'
       },
       keyframes: {
         floaty: {
