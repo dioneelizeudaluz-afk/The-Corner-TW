@@ -15,7 +15,13 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-white/10 bg-corner-black/85 backdrop-blur-xl">
       <div className="container-x flex h-16 items-center justify-between gap-3">
         <Link to="/" className="flex items-center gap-2" onClick={() => setMenuOpen(false)}>
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-corner-red font-display text-lg text-white">TC</span>
+          <img 
+            src="/assets/images/logo.png" 
+            alt="The Corner Take Away Logo" 
+            className="h-10 w-10 rounded-full object-cover border border-white/20"
+            onError={(e) => { e.currentTarget.style.display = 'none'; e.currentTarget.nextSibling.style.display = 'grid'; }}
+          />
+          <span className="hidden h-9 w-9 place-items-center rounded-full bg-corner-orange font-display text-lg text-black" style={{ display: 'none' }}>TC</span>
           <span className="hidden font-display text-xl tracking-wide sm:block">THE CORNER</span>
         </Link>
 
@@ -52,7 +58,7 @@ export function Header() {
           >
             <ShoppingBag size={18} aria-hidden="true" />
             {count > 0 && (
-              <span className="absolute -right-1 -top-1 grid h-5 min-w-[20px] place-items-center rounded-full bg-corner-red px-1 text-[10px] font-bold animate-pop">
+              <span className="absolute -right-1 -top-1 grid h-5 min-w-[20px] place-items-center rounded-full bg-corner-orange px-1 text-[10px] font-bold text-black animate-pop">
                 {count}
               </span>
             )}
