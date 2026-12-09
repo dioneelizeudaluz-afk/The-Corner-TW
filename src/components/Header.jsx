@@ -15,13 +15,15 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-white/10 bg-corner-black/85 backdrop-blur-xl">
       <div className="container-x flex h-16 items-center justify-between gap-3">
         <Link to="/" className="flex items-center gap-2" onClick={() => setMenuOpen(false)}>
-          <img 
-            src="/assets/images/logo.png" 
-            alt="The Corner Take Away Logo" 
-            className="h-10 w-10 rounded-full object-cover border border-white/20"
-            onError={(e) => { e.currentTarget.style.display = 'none'; e.currentTarget.nextSibling.style.display = 'grid'; }}
-          />
-          <span className="hidden h-9 w-9 place-items-center rounded-full bg-corner-orange font-display text-lg text-black" style={{ display: 'none' }}>TC</span>
+          <div className="relative h-11 w-11 overflow-hidden rounded-full border border-white/10 shadow-lg">
+            <img 
+              src="/assets/images/logo.png" 
+              alt="The Corner Take Away Logo" 
+              className="h-full w-full object-cover"
+              onError={(e) => { e.currentTarget.style.display = 'none'; e.currentTarget.nextSibling.style.display = 'grid'; }}
+            />
+            <div className="hidden h-full w-full place-items-center bg-corner-orange font-display text-lg text-black" style={{ display: 'none' }}>TC</div>
+          </div>
           <span className="hidden font-display text-xl tracking-wide sm:block">THE CORNER</span>
         </Link>
 
