@@ -15,17 +15,17 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-white/10 bg-corner-black/85 backdrop-blur-xl">
       <div className="container-x flex h-16 items-center justify-between gap-3">
         <Link to="/" className="flex items-center gap-2" onClick={() => setMenuOpen(false)}>
-          <div className="relative h-11 w-11 overflow-hidden rounded-full border border-white/10 shadow-lg bg-corner-black">
+          <div className="relative h-11 w-11 overflow-hidden rounded-full border border-white/10 shadow-lg bg-corner-orange">
+            <div className="absolute inset-0 flex items-center justify-center font-display text-lg text-black">TC</div>
             <img 
-              src="/assets/images/logo.png" 
+              src="/assets/images/logo.webp" 
               alt="The Corner Take Away Logo" 
-              className="h-full w-full object-cover"
+              className="relative z-10 h-full w-full object-cover opacity-0 transition-opacity duration-300"
               loading="eager"
-              decoding="async"
               fetchpriority="high"
-              onError={(e) => { e.currentTarget.style.display = 'none'; e.currentTarget.nextSibling.style.display = 'grid'; }}
+              onLoad={(e) => { e.currentTarget.classList.remove('opacity-0'); }}
+              onError={(e) => { e.currentTarget.style.display = 'none'; }}
             />
-            <div className="hidden h-full w-full place-items-center bg-corner-orange font-display text-lg text-black" style={{ display: 'none' }}>TC</div>
           </div>
           <span className="hidden font-display text-xl tracking-wide sm:block">THE CORNER</span>
         </Link>
