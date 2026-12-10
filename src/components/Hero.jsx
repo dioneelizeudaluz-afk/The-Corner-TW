@@ -10,9 +10,10 @@ export function Hero() {
           alt="Hamburguer artesanal The Corner"
           className="h-full w-full object-cover"
           loading="eager"
+          fetchpriority="high"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-corner-black/80 via-corner-black/50 to-corner-black" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(255,122,0,0.10),transparent_65%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(255,122,0,0.10),transparent_65%)" />
       </div>
 
       <div className="container-x flex min-h-[85vh] flex-col items-center justify-center py-20 text-center sm:min-h-[90vh]">
@@ -23,6 +24,9 @@ export function Hero() {
             src="/assets/images/logo.png" 
             alt="The Corner Take Away Logo" 
             className="h-full w-full object-cover"
+            loading="eager"
+            decoding="async"
+            fetchpriority="high"
             onError={(e) => { e.currentTarget.style.display = 'none'; e.currentTarget.nextSibling.style.display = 'flex'; }}
           />
           <div className="hidden h-full w-full items-center justify-center bg-corner-orange font-display text-4xl text-black" style={{ display: 'none' }}>TC</div>
