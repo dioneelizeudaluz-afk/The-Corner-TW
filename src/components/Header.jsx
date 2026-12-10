@@ -18,7 +18,7 @@ export function Header() {
           <div className="relative h-11 w-11 overflow-hidden rounded-full border border-white/10 shadow-lg bg-corner-orange">
             <div className="absolute inset-0 flex items-center justify-center font-display text-lg text-black">TC</div>
             <img 
-              src="/assets/images/logo.png" 
+              src="/assets/images/logo.png?v=2" 
               alt="The Corner Take Away Logo" 
               className="relative z-10 h-full w-full object-cover opacity-0 transition-opacity duration-300"
               loading="eager"
