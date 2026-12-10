@@ -19,17 +19,17 @@ export function Hero() {
       <div className="container-x flex min-h-[85vh] flex-col items-center justify-center py-20 text-center sm:min-h-[90vh]">
         
         {/* Logo em Destaque */}
-        <div className="mb-6 flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border-4 border-corner-black shadow-2xl shadow-corner-orange/30 sm:h-44 sm:w-44 animate-floaty bg-corner-black">
+        <div className="relative mb-6 flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border-4 border-corner-black shadow-2xl shadow-corner-orange/30 sm:h-44 sm:w-44 animate-floaty bg-corner-orange">
+          <div className="absolute inset-0 flex items-center justify-center font-display text-5xl text-black">TC</div>
           <img 
-            src="/assets/images/logo.png" 
+            src="/assets/images/logo.webp" 
             alt="The Corner Take Away Logo" 
-            className="h-full w-full object-cover"
+            className="relative z-10 h-full w-full object-cover opacity-0 transition-opacity duration-300"
             loading="eager"
-            decoding="async"
             fetchpriority="high"
-            onError={(e) => { e.currentTarget.style.display = 'none'; e.currentTarget.nextSibling.style.display = 'flex'; }}
+            onLoad={(e) => { e.currentTarget.classList.remove('opacity-0'); }}
+            onError={(e) => { e.currentTarget.style.display = 'none'; }}
           />
-          <div className="hidden h-full w-full items-center justify-center bg-corner-orange font-display text-4xl text-black" style={{ display: 'none' }}>TC</div>
         </div>
 
         <p className="mb-3 inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-black/40 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/90 backdrop-blur-md">
