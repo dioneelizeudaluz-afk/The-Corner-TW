@@ -15,11 +15,14 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-white/10 bg-corner-black/85 backdrop-blur-xl">
       <div className="container-x flex h-16 items-center justify-between gap-3">
         <Link to="/" className="flex items-center gap-2" onClick={() => setMenuOpen(false)}>
-          <div className="relative h-11 w-11 overflow-hidden rounded-full border border-white/10 shadow-lg">
+          <div className="relative h-11 w-11 overflow-hidden rounded-full border border-white/10 shadow-lg bg-corner-black">
             <img 
               src="/assets/images/logo.png" 
               alt="The Corner Take Away Logo" 
               className="h-full w-full object-cover"
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
               onError={(e) => { e.currentTarget.style.display = 'none'; e.currentTarget.nextSibling.style.display = 'grid'; }}
             />
             <div className="hidden h-full w-full place-items-center bg-corner-orange font-display text-lg text-black" style={{ display: 'none' }}>TC</div>
