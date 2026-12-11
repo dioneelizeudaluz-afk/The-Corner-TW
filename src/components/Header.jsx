@@ -16,15 +16,10 @@ export function Header() {
       <div className="container-x flex h-16 items-center justify-between gap-3">
         <Link to="/" className="flex items-center gap-2" onClick={() => setMenuOpen(false)}>
           <div className="relative h-11 w-11 overflow-hidden rounded-full border border-white/10 shadow-lg bg-corner-orange">
-            <div className="absolute inset-0 flex items-center justify-center font-display text-lg text-black">TC</div>
             <img 
               src="/assets/images/logo.png?v=3" 
               alt="The Corner Take Away Logo" 
-              className="relative z-10 h-full w-full object-cover opacity-0 transition-opacity duration-300"
-              loading="eager"
-              fetchpriority="high"
-              onLoad={(e) => { e.currentTarget.classList.remove('opacity-0'); }}
-              onError={(e) => { e.currentTarget.style.display = 'none'; }}
+              className="h-full w-full object-cover"
             />
           </div>
           <span className="hidden font-display text-xl tracking-wide sm:block">THE CORNER</span>
