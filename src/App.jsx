@@ -18,7 +18,7 @@ function ScrollToTop() {
 
 export default function App() {
   return (
-    <div className="flex min-h-screen flex-col bg-corner-black pb-24 md:pb-0">
+    <div className="flex min-h-screen flex-col pb-24 md:pb-0">
       <ScrollToTop />
       <Header />
       <main className="flex-1">
