@@ -20,15 +20,10 @@ export function Hero() {
         
         {/* Logo em Destaque */}
         <div className="relative mb-6 flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border-4 border-corner-black shadow-2xl shadow-corner-orange/30 sm:h-44 sm:w-44 animate-floaty bg-corner-orange">
-          <div className="absolute inset-0 flex items-center justify-center font-display text-5xl text-black">TC</div>
           <img 
             src="/assets/images/logo.png?v=3" 
             alt="The Corner Take Away Logo" 
-            className="relative z-10 h-full w-full object-cover opacity-0 transition-opacity duration-300"
-            loading="eager"
-            fetchpriority="high"
-            onLoad={(e) => { e.currentTarget.classList.remove('opacity-0'); }}
-            onError={(e) => { e.currentTarget.style.display = 'none'; }}
+            className="h-full w-full object-cover"
           />
         </div>
 
