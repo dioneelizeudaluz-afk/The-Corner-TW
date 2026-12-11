@@ -2,6 +2,7 @@ import { ShoppingBag, Menu, X, Home, UtensilsCrossed, Phone } from 'lucide-react
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { useCart } from '../context/CartContext.jsx'
+import logoImg from '../assets/logo.png'
 
 export function Header() {
   const { count } = useCart()
@@ -18,7 +19,7 @@ export function Header() {
           <div className="relative h-11 w-11 overflow-hidden rounded-full border border-white/10 shadow-lg bg-corner-orange">
             <div className="absolute inset-0 flex items-center justify-center font-display text-lg text-black">TC</div>
             <img 
-              src="/assets/images/logo.png?v=2" 
+              src={logoImg} 
               alt="The Corner Take Away Logo" 
               className="relative z-10 h-full w-full object-cover opacity-0 transition-opacity duration-300"
               loading="eager"
